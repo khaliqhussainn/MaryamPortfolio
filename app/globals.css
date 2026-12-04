@@ -398,9 +398,9 @@ mark { color: inherit; background: none; padding: 0.02em 0.24em; border-radius: 
 .shot-fallback { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 1.7em; font-weight: 700; letter-spacing: -0.02em; }
 .shot-cat { position: absolute; left: 0.6em; top: 0.6em; border-radius: 999px; padding: 0.1em 0.75em; font-family: var(--display); font-size: 0.72em; font-weight: 600; color: #3b1a57; box-shadow: 0 4px 10px rgba(80, 40, 110, 0.15); }
 .shot-info { flex: none; padding: 0.6em 0.9em 0.7em; position: relative; }
-.shot-info h4 { font-size: 1.05em; font-weight: 600; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 4.8em; }
+.shot-info h4 { font-size: 1.05em; font-weight: 600; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 3.5em; }
 .shot-info p { font-size: 0.78em; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.shot-go { position: absolute; right: 0.9em; top: 0.6em; font-family: var(--display); font-weight: 600; font-size: 0.86em; color: var(--link); }
+.shot-go { position: absolute; right: 0.9em; top: 0.6em; font-family: var(--display); font-weight: 600; font-size: 0.8em; color: var(--link); }
 /* folders: thumbnails peek out of a soft folder; click to open */
 .folder {
   position: relative; display: block; padding: 0; text-align: left; font: inherit; color: var(--ink);

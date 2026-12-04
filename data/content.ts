@@ -158,7 +158,7 @@ export const builds = [
 ];
 
 /* ── Gallery ────────────────────────────────────────────────────── */
-export type GalleryCategory = "UI/UX Design" | "Development" | "Open Source" | "SQA";
+export type GalleryCategory = "UI/UX Design" | "Development" | "Games" | "Open Source" | "SQA";
 
 export interface GalleryItem {
   title: string;
@@ -170,12 +170,14 @@ export interface GalleryItem {
   link: string; // "" = no link yet
   logoOnly?: boolean; // true = show the image as a small centered logo
   folder?: FolderId; // leave out = shown on its own; or put it in a folder
+  focus?: string; // where a wide picture is centred when cropped, e.g. "35% 60%" (default: top)
 }
 
 /* The gallery folders. Click one and it opens to show what's inside. */
-export type FolderId = "proud" | "figma" | "beginner" | "sqa";
+export type FolderId = "proud" | "games" | "figma" | "beginner" | "sqa";
 export const folders: Record<FolderId, { name: string; note: string; color: string }> = {
   proud: { name: "Proud Of", note: "The ones I'm proudest of", color: "#FF8EC4" },
+  games: { name: "Games", note: "Little games I made", color: "#FF9F6B" },
   figma: { name: "Figma Designs", note: "UI/UX concepts & client designs", color: "#BFAAEA" },
   beginner: { name: "Beginner Days", note: "My very first websites, 2022 – 2024", color: "#FFC75A" },
   sqa: { name: "SQA", note: "Websites I tested & documented", color: "#7FDDE8" },
@@ -211,6 +213,21 @@ export const openSourceProjects: GalleryItem[] = [
   //   link: "https://github.com/owner/repo/pull/1",
   //   logoOnly: true,
   // },
+];
+
+/* Games.  Same format as everything else: copy a block, paste it below, change the values. */
+export const gameProjects: GalleryItem[] = [
+  {
+    title: "Turbo Raccoon Rush",
+    subtitle: "Neon kart racing game",
+    category: "Games",
+    year: "2026",
+    tags: ["Game", "Racing"],
+    img: "/images/turbo-raccoon-rush.webp",
+    link: "https://labs.google.com/pillowfort/title/37e6190e-6e59-4159-a085-d3426b26dc90",
+    folder: "games",
+    focus: "32% 60%",
+  },
 ];
 
 /* Design & development work.

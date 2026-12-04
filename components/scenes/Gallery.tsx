@@ -1,20 +1,21 @@
 "use client";
 import { useState, type CSSProperties } from "react";
 import {
-  designAndDevProjects, openSourceProjects, sqaProjects, folders,
+  designAndDevProjects, gameProjects, openSourceProjects, sqaProjects, folders,
   type FolderId, type GalleryCategory, type GalleryItem,
 } from "@/data/content";
 import { Scene, Col, Chapter, Doodle } from "./Bits";
 
-const all: GalleryItem[] = [...sqaProjects, ...openSourceProjects, ...designAndDevProjects];
+const all: GalleryItem[] = [...gameProjects, ...sqaProjects, ...openSourceProjects, ...designAndDevProjects];
 
 type Filter = "All" | GalleryCategory;
-const FILTERS: Filter[] = ["All", "UI/UX Design", "Development", "Open Source", "SQA"];
+const FILTERS: Filter[] = ["All", "UI/UX Design", "Development", "Games", "Open Source", "SQA"];
 const count = (f: Filter) => (f === "All" ? all.length : all.filter((p) => p.category === f).length);
 
 const TAG_COLOR: Record<GalleryCategory, string> = {
   "UI/UX Design": "#ffb3d9",
   Development: "#a4eefa",
+  Games: "#ffc4a0",
   "Open Source": "#e6fda6",
   SQA: "#ffdf9c",
 };
@@ -28,7 +29,7 @@ function Card({ item, folder, i = 0 }: { item: GalleryItem; folder?: FolderId; i
           <b className="shot-fallback">{item.title}</b>
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={item.img} alt={item.title} loading="lazy" onError={() => setBroken(true)} />
+          <img src={item.img} alt={item.title} loading="lazy" style={item.focus ? { objectPosition: item.focus } : undefined} onError={() => setBroken(true)} />
         )}
         <span className="shot-cat" style={{ background: TAG_COLOR[item.category] }}>{item.category}</span>
       </div>
@@ -63,7 +64,7 @@ function Folder({ id, items, open, onToggle }: { id: FolderId; items: GalleryIte
       <span className="folder-peek" aria-hidden>
         {items.slice(0, 3).map((p, i) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={p.title} className={p.logoOnly ? "logo" : ""} src={p.img} alt="" loading="lazy" style={{ "--n": i } as CSSProperties} />
+          <img key={p.title} className={p.logoOnly ? "logo" : ""} src={p.img} alt="" loading="lazy" style={{ "--n": i, ...(p.focus ? { objectPosition: p.focus } : {}) } as CSSProperties} />
         ))}
       </span>
       <span className="folder-front">
