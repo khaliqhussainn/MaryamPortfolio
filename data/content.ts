@@ -228,6 +228,17 @@ export const gameProjects: GalleryItem[] = [
     folder: "games",
     focus: "32% 60%",
   },
+  {
+    title: "Mars: Earth Optional",
+    subtitle: "Colony survival game",
+    category: "Games",
+    year: "2026",
+    tags: ["Game", "Survival"],
+    img: "/images/mars-earth-optional.webp",
+    link: "https://mars-earth-optional.pages.dev",
+    folder: "games",
+    focus: "center",
+  },
 ];
 
 /* Design & development work.
